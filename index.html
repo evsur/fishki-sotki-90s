@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>ФИШКИ · СОТКИ 90-х V2.1 (POGs, MK, Tazo)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+if (!(window.Telegram && Telegram.WebApp && Telegram.WebApp.initData)) {
+  var s = document.createElement('style');
+  s.textContent = 'html,body,.app{height:100dvh!important;max-height:100dvh!important}';
+  document.head.appendChild(s);
+}
+</script>
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%;
+    height: var(--tg-viewport-stable-height, 100dvh);
+    max-height: var(--tg-viewport-stable-height, 100dvh);
+    overflow: hidden;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    color: #fff;
+    background: #1c1917;
+  }
+  .surf-desk {
+    background-color: #c28e54;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(92,54,18,0.13) 0 2px, transparent 2px 18px),
+      linear-gradient(180deg, #cf9c60 0%, #986631 100%);
+  }
+  .surf-asphalt {
+    background-color: #4b5563;
+    background-image:
+      radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+      radial-gradient(rgba(0,0,0,0.24) 1px, transparent 1px),
+      linear-gradient(135deg, #525965 0%, #374151 100%);
+    background-size: 14px 14px, 21px 21px, 100% 100%;
+  }
+  .surf-sill {
+    background-color: #cbd5e1;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(15,23,42,0.06) 0 3px, transparent 3px 36px),
+      linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+  }
+  .surf-carpet {
+    background-color: #6b1d1d;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(234,179,8,0.2) 0 6px, transparent 6px 22px),
+      repeating-linear-gradient(-45deg, rgba(22,101,52,0.26) 0 6px, transparent 6px 22px),
+      radial-gradient(circle at center, #881d1d 0%, #450a0a 100%);
+  }
+  .app {
+    display: flex; flex-direction: column; width: 100%;
+    height: var(--tg-viewport-stable-height, 100dvh);
+    max-width: 520px; margin: 0 auto;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    position: relative; overflow: hidden;
+  }
+  .app.shake { animation: tableShake 0.3s ease-out; }
+  @keyframes tableShake {
+    0% { transform: translate(0,0); }
+    20% { transform: translate(-6px, 5px); }
+    45% { transform: translate(6px, -4px); }
+    75% { transform: translate(-3px, 2px); }
+    100% { transform: translate(0,0); }
+  }
+  .hud-top {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: rgba(17, 12, 32, 0.92);
+    border: 2px solid #facc15;
+    box-shadow: 0 3px 0 #ec4899;
+    padding: 5px 8px; border-radius: 8px;
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-title {
+    font-size: 15px; font-weight: 900; letter-spacing: 0.4px; line-height: 1.05;
+    color: #facc15; text-shadow: 2px 2px 0 #ec4899;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-sub { font-size: 10px; color: #38bdf8; font-weight: 700; }
+  .hud-pills { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .pill {
+    background: #271a45; border: 1.5px solid #38bdf8; border-radius: 6px;
+    padding: 3px 6px; font-size: 11px; font-weight: 800; color: #fff; white-space: nowrap;
+  }
+  .pill b { color: #facc15; }
+  .icon-btn {
+    cursor: pointer; background: #271a45; color: #fff; border: 1.5px solid #facc15;
+    border-radius: 6px; padding: 3px 6px; font-size: 13px; line-height: 1;
+  }
+  .rival-bar {
+    flex-shrink: 0; margin-top: 4px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: rgba(10, 8, 20, 0.74); border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 8px; padding: 4px 8px; font-size: 11px;
+  }
+  .rival-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .rival-ava {
+    width: 24px; height: 24px; border-radius: 50%; background: #ec4899;
+    border: 2px solid #facc15; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .rival-name { font-weight: 800; color: #facc15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rival-quote { font-size: 10px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .turn-badge {
+    flex-shrink: 0; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 900;
+    background: #22c55e; color: #052e16;
+  }
+  .turn-badge.rival { background: #ef4444; color: #fff; animation: pulseR 0.7s infinite alternate; }
+  @keyframes pulseR { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .score-strip {
+    flex-shrink: 0; margin-top: 4px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+  }
+  .score-box {
+    background: rgba(17, 12, 32, 0.88); border: 1.5px solid rgba(56,189,248,0.5);
+    border-radius: 7px; padding: 3px 7px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 800;
+  }
+  .score-box.rival-box { border-color: rgba(248,113,113,0.6); }
+  .score-who { color: #cbd5e1; white-space: nowrap; }
+  .score-nums { color: #fff; white-space: nowrap; }
+  .delta-pos { color: #4ade80; font-weight: 900; }
+  .delta-neg { color: #f87171; font-weight: 900; }
+  .delta-zero { color: #94a3b8; }
+  .playfield {
+    flex: 1; min-height: 0; margin: 5px 0;
+    position: relative; border-radius: 12px;
+    border: 3px solid rgba(0,0,0,0.42);
+    box-shadow: inset 0 0 36px rgba(0,0,0,0.52);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .arena-ring {
+    width: 244px; height: 244px; border-radius: 50%;
+    border: 3px dashed rgba(255,255,255,0.42);
+    box-shadow: inset 0 0 26px rgba(0,0,0,0.24);
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .pot-label {
+    position: absolute; top: 7px; left: 8px;
+    background: rgba(15,10,28,0.9); border: 1.5px solid #facc15; color: #facc15;
+    font-size: 10.5px; font-weight: 900; padding: 2px 9px; border-radius: 12px;
+    white-space: nowrap; z-index: 25;
+  }
+  .rare-alert {
+    position: absolute; top: 32px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(90deg, #ec4899, #eab308); color: #fff;
+    font-size: 10px; font-weight: 900; padding: 2px 9px; border-radius: 10px;
+    box-shadow: 0 0 12px rgba(250,204,21,0.7); z-index: 25; display: none;
+    animation: pulseR 0.6s infinite alternate;
+  }
+  .slammer-badge {
+    position: absolute; top: 7px; right: 8px;
+    background: rgba(15,10,28,0.9); border: 1.5px solid #38bdf8; color: #7dd3fc;
+    font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 10px; z-index: 25;
+  }
+  .crit-pop {
+    position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%) scale(0.4);
+    font-size: 20px; font-weight: 900; color: #fde047;
+    text-shadow: 0 2px 0 #000, 0 0 16px #ec4899;
+    pointer-events: none; opacity: 0; z-index: 50; white-space: nowrap;
+  }
+  .crit-pop.show { animation: critAnim 0.85s ease-out; }
+  @keyframes critAnim {
+    0% { opacity: 0; transform: translate(-50%, -20%) scale(0.5); }
+    25% { opacity: 1; transform: translate(-50%, -65%) scale(1.18); }
+    75% { opacity: 1; transform: translate(-50%, -85%) scale(1.0); }
+    100% { opacity: 0; transform: translate(-50%, -120%) scale(0.9); }
+  }
+  .status-banner {
+    position: absolute; bottom: 7px; left: 8px; right: 8px; text-align: center;
+    background: rgba(15,10,28,0.92); border: 1.5px solid #38bdf8; color: #fff;
+    font-size: 11px; font-weight: 800; padding: 5px 8px; border-radius: 8px; z-index: 25;
+  }
+  .cap-slot {
+    position: absolute;
+    width: 82px; height: 82px;
+    perspective: 780px;
+    transition: transform 0.56s cubic-bezier(0.2, 1, 0.32, 1);
+    cursor: pointer;
+  }
+  .cap-inner {
+    width: 100%; height: 100%; position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.58s cubic-bezier(0.18, 0.88, 0.3, 1.18);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.58), 0 2px 0 #d6c5a3;
+  }
+  .cap-slot.facedown .cap-inner { transform: rotateY(180deg); }
+  .cap-slot.won .cap-inner { box-shadow: 0 0 0 3.5px #facc15, 0 0 20px #facc15; }
+  .cap-slot.rival-won .cap-inner { box-shadow: 0 0 0 3.5px #ef4444, 0 0 20px #ef4444; }
+  .cap-slot.flying { z-index: 38 !important; }
+  .cap-face, .cap-back {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 50%; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cap-face svg { width: 100%; height: 100%; display: block; }
+  .cap-face.holo::before {
+    content: ""; position: absolute; inset: -30%; pointer-events: none; z-index: 4;
+    background: linear-gradient(125deg, transparent 30%, rgba(255,255,255,0.55) 48%, rgba(250,204,21,0.35) 54%, transparent 70%);
+    animation: holoShine 2.4s linear infinite;
+  }
+  @keyframes holoShine {
+    0% { transform: translateX(-60%) rotate(10deg); }
+    100% { transform: translateX(60%) rotate(10deg); }
+  }
+  .cap-back {
+    transform: rotateY(180deg);
+    background: radial-gradient(circle, #1e293b 0%, #090d16 100%);
+    border: 3.5px solid #cbd5e1;
+    padding: 5px;
+  }
+  .cap-back-ring {
+    width: 100%; height: 100%; border-radius: 50%;
+    border: 2px dashed #facc15;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #e2e8f0; text-align: center; line-height: 1.1;
+  }
+  .cap-back-ring b { font-size: 11px; color: #facc15; letter-spacing: 0.6px; }
+  .cap-back-ring span { font-size: 7.5px; font-weight: 800; color: #94a3b8; }
+  .slammer-disc {
+    position: absolute; left: 50%; top: 50%;
+    width: 90px; height: 90px; border-radius: 50%;
+    z-index: 45; pointer-events: none; opacity: 0;
+    display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.65));
+  }
+  .slammer-disc svg { width: 100%; height: 100%; }
+  .slammer-disc.hit-player { animation: slamPlayer 0.48s cubic-bezier(0.16, 1, 0.3, 1); }
+  .slammer-disc.hit-rival { animation: slamRival 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes slamPlayer {
+    0% { opacity: 0; transform: translate(-50%, 60%) scale(2.1) rotate(-45deg); }
+    35% { opacity: 1; transform: translate(-50%, -50%) scale(0.92) rotate(12deg); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(1.02) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, 30%) scale(1.28) rotate(30deg); }
+  }
+  @keyframes slamRival {
+    0% { opacity: 0; transform: translate(-50%, -150%) scale(2.1) rotate(45deg); }
+    35% { opacity: 1; transform: translate(-50%, -50%) scale(0.92) rotate(-12deg); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(1.02) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, -120%) scale(1.28) rotate(-30deg); }
+  }
+  .shockwave {
+    position: absolute; left: 50%; top: 50%; width: 30px; height: 30px;
+    border-radius: 50%; border: 4px solid #facc15; opacity: 0; pointer-events: none; z-index: 20;
+    transform: translate(-50%, -50%);
+  }
+  .shockwave.rival-wave { border-color: #ef4444; }
+  .shockwave.boom { animation: waveBoom 0.45s ease-out; }
+  @keyframes waveBoom {
+    0% { opacity: 0.95; width: 30px; height: 30px; border-width: 6px; }
+    100% { opacity: 0; width: 256px; height: 256px; border-width: 1px; }
+  }
+  .controls {
+    flex-shrink: 0; background: rgba(17, 12, 32, 0.92);
+    border: 2px solid #38bdf8; border-radius: 10px;
+    padding: 7px 8px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .bet-wrap { display: flex; flex-direction: column; gap: 5px; }
+  .bet-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .bet-btn {
+    cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 900;
+    padding: 7px 4px; border-radius: 8px; border: 2px solid #facc15;
+    background: #3b1d66; color: #fff;
+  }
+  .bet-btn.allin { background: #b91c1c; border-color: #fde047; }
+  .choose-btn {
+    cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 900;
+    padding: 7px 8px; border-radius: 8px; border: 2px solid #38bdf8;
+    background: linear-gradient(90deg, #0f766e 0%, #0284c7 100%); color: #fff;
+  }
+  .meter-bar {
+    position: relative; height: 20px; border-radius: 10px; overflow: hidden;
+    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 26%, #22c55e 42%, #22c55e 58%, #f59e0b 74%, #ef4444 100%);
+    border: 2px solid #fff;
+  }
+  .meter-sweet {
+    position: absolute; top: 0; bottom: 0; left: 41%; width: 18%;
+    border-left: 2px dashed #fff; border-right: 2px dashed #fff;
+    background: rgba(255,255,255,0.22);
+  }
+  .meter-crit {
+    position: absolute; top: 0; bottom: 0; left: 47%; width: 6%;
+    background: rgba(250,204,21,0.65);
+  }
+  .meter-needle {
+    position: absolute; top: -2px; bottom: -2px; width: 7px; left: 50%;
+    background: #fff; border: 1.5px solid #000; border-radius: 3px;
+    transform: translateX(-50%); box-shadow: 0 0 8px #fff;
+  }
+  .main-btn {
+    cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 900;
+    padding: 9px 10px; border-radius: 9px; border: 2px solid #fff;
+    background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+    color: #210c00; text-transform: uppercase; letter-spacing: 0.4px;
+    box-shadow: 0 4px 0 #854d0e; width: 100%;
+  }
+  .main-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #854d0e; }
+  .main-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .main-btn.slam { background: linear-gradient(180deg, #ec4899 0%, #be185d 100%); color: #fff; box-shadow: 0 4px 0 #831843; }
+  .main-btn.grab { background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); color: #fff; box-shadow: 0 4px 0 #052e16; }
+  .rival-wait-box {
+    text-align: center; padding: 10px 8px; border-radius: 9px;
+    background: #3b0d1f; border: 2px solid #ef4444; color: #fecdd3;
+    font-size: 12.5px; font-weight: 900;
+  }
+  .dock {
+    flex-shrink: 0; margin-top: 5px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+  }
+  .dock-btn {
+    cursor: pointer; font-family: inherit; font-size: 10px; font-weight: 800;
+    background: rgba(17, 12, 32, 0.92); color: #fff;
+    border: 1.5px solid #ec4899; border-radius: 8px; padding: 5px 2px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+  }
+  .dock-btn span.ico { font-size: 14px; line-height: 1; }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(10, 5, 22, 0.85);
+    display: none; align-items: flex-end; justify-content: center; z-index: 100; padding: 10px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 480px; max-height: 84dvh; overflow-y: auto;
+    background: #1a1130; border: 2.5px solid #facc15; border-radius: 12px;
+    padding: 10px; color: #fff; box-shadow: 0 8px 28px rgba(0,0,0,0.65);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1.5px solid rgba(255,255,255,0.2);
+    font-size: 14px; font-weight: 900; color: #facc15;
+  }
+  .close-x {
+    cursor: pointer; background: #ec4899; color: #fff; border: none;
+    border-radius: 6px; padding: 3px 9px; font-weight: 900; font-size: 13px;
+  }
+  .tube-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tube-item {
+    border-radius: 10px; padding: 6px 4px; background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.16); display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; position: relative;
+  }
+  .tube-item.locked { opacity: 0.35; filter: grayscale(1); cursor: default; }
+  .tube-item.picked { border-color: #22c55e; background: rgba(34,197,94,0.18); box-shadow: 0 0 10px rgba(34,197,94,0.35); }
+  .pick-badge {
+    position: absolute; top: -6px; right: -4px; z-index: 5;
+    background: #22c55e; color: #052e16; font-size: 11px; font-weight: 900;
+    padding: 1px 6px; border-radius: 10px; border: 2px solid #fff;
+  }
+  .tube-cap { width: 76px; height: 76px; position: relative; }
+  .tube-count { font-size: 9.5px; font-weight: 800; color: #7dd3fc; text-align: center; }
+  .picker-bar {
+    position: sticky; bottom: 0; background: #1a1130; padding-top: 8px; margin-top: 8px;
+    border-top: 1.5px solid rgba(255,255,255,0.2);
+  }
+  .picker-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; }
+  .reset-pick-btn {
+    cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 900;
+    background: #334155; color: #fff; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 8px 4px;
+  }
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt-card {
+    cursor: pointer; padding: 10px 8px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.06); text-align: center; font-size: 12px; font-weight: 800;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .opt-card.active { border-color: #facc15; background: rgba(250,204,21,0.16); }
+  .opt-sub { font-size: 10px; color: #7dd3fc; font-weight: 600; }
+  .inspect-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0; }
+  .inspect-cap { width: 186px; height: 186px; perspective: 800px; cursor: pointer; }
+  .inspect-cap .cap-inner { width: 100%; height: 100%; }
+  .inspect-cap.flipped .cap-inner { transform: rotateY(180deg); }
+  .trade-box {
+    margin-top: 10px; padding: 10px; border-radius: 8px;
+    background: rgba(56,189,248,0.1); border: 1.5px solid #38bdf8; text-align: center;
+  }
+</style>
+</head>
+<body class="surf-desk" id="bodyEl">
+<div class="app" id="appEl">
+  <div class="hud-top">
+    <div class="brand-wrap">
+      <div class="brand-title">ФИШКИ · СОТКИ 90-х 💿</div>
+      <div class="brand-sub" id="playerLabel">Дворовые кэпсы · 1996</div>
+    </div>
+    <div class="hud-pills">
+      <div class="pill">💿 <b id="totalCount">0</b></div>
+      <div class="pill">🏆 <b id="winsCount">0</b></div>
+      <button class="icon-btn" id="soundBtn" title="Звук">🔊</button>
+    </div>
+  </div>
+  <div class="rival-bar">
+    <div class="rival-left">
+      <div class="rival-ava" id="rivalAva">🧢</div>
+      <div style="min-width:0">
+        <div class="rival-name" id="rivalName">Вован из 5«Б»</div>
+        <div class="rival-quote" id="rivalQuote">«Ставь Mortal Kombat, железной не бей!»</div>
+      </div>
+    </div>
+    <div class="turn-badge" id="turnBadge">ТВОЙ ХОД</div>
+  </div>
+  <div class="score-strip">
+    <div class="score-box">
+      <span class="score-who">Ты:</span>
+      <span class="score-nums" id="myScoreTrack">10 шт.</span>
+    </div>
+    <div class="score-box rival-box">
+      <span class="score-who" id="rivalShortName">Вован:</span>
+      <span class="score-nums" id="rivalScoreTrack">12 шт.</span>
+    </div>
+  </div>
+  <div class="playfield" id="playfield">
+    <div class="pot-label" id="potLabel">В стопке: 0 фишек</div>
+    <div class="rare-alert" id="rareAlert">✨ НА КОНУ РЕДКАЯ ГОЛОГРАММА!</div>
+    <div class="slammer-badge" id="slammerBadge">Бита: 🔵 Школьная</div>
+    <div class="crit-pop" id="critPop">🔥 В РЕБРО! КРИТ!</div>
+    <div class="arena-ring" id="arenaRing">
+      <div class="shockwave" id="shockwave"></div>
+      <div class="slammer-disc" id="slammerDisc"></div>
+    </div>
+    <div class="status-banner" id="statusBanner">Сложи фишки в стопку или выбери конкретные сотки!</div>
+  </div>
+  <div class="controls">
+    <div id="betUI" class="bet-wrap">
+      <div class="bet-row">
+        <button class="bet-btn" data-bet="2">🎲 Любые (2)</button>
+        <button class="bet-btn" data-bet="4">🎲 Любые (4)</button>
+        <button class="bet-btn allin" data-bet="6">🎲 Любые (6)</button>
+      </div>
+      <button class="choose-btn" id="openPickerBtn">🎯 Выбрать конкретные фишки в стопку</button>
+    </div>
+    <div id="slamUI" style="display:none">
+      <div class="meter-bar" style="margin-bottom:6px">
+        <div class="meter-sweet"></div>
+        <div class="meter-crit"></div>
+        <div class="meter-needle" id="meterNeedle"></div>
+      </div>
+      <button class="main-btn slam" id="slamBtn">💥 БИТЬ БИТОЙ ПО СТОПКЕ!</button>
+    </div>
+    <div id="grabUI" style="display:none">
+      <button class="main-btn grab" id="grabBtn">🔥 ЗАБРАТЬ ПЕРЕВЁРНУТЫЕ!</button>
+    </div>
+    <div id="rivalUI" style="display:none">
+      <div class="rival-wait-box" id="rivalWaitText">🧢 Соперник замахивается битой...</div>
+    </div>
+  </div>
+  <div class="dock">
+    <button class="dock-btn" id="openTubeBtn"><span class="ico">🧪</span>Туба</button>
+    <button class="dock-btn" id="openSlammerBtn"><span class="ico">💿</span>Бита</button>
+    <button class="dock-btn" id="openKioskBtn"><span class="ico">🏪</span>Ларёк</button>
+    <button class="dock-btn" id="openMoreBtn"><span class="ico">⚙️</span>Стол / Враг</button>
+  </div>
+</div>
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="modalTitle">ТУБА</span>
+      <button class="close-x" id="modalClose">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<script>
+  const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  let playerName = "Дворовый игрок";
+  if (tg) {
+    try {
+      tg.ready(); tg.expand();
+      if (typeof tg.disableVerticalSwipes === 'function') tg.disableVerticalSwipes();
+      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#1a1130');
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u) playerName = u.first_name || (u.username ? '@' + u.username : playerName);
+    } catch (e) {}
+  }
+  document.getElementById('playerLabel').textContent = `${playerName} · Сотки 1996`;
+
+  function haptic(kind) {
+    try {
+      if (tg && tg.HapticFeedback) {
+        if (['light','medium','heavy'].includes(kind)) tg.HapticFeedback.impactOccurred(kind);
+        else tg.HapticFeedback.notificationOccurred(kind);
+        return;
+      }
+      if (navigator.vibrate) {
+        if (kind === 'heavy') navigator.vibrate([45, 20, 45]);
+        else if (kind === 'medium') navigator.vibrate(25);
+        else navigator.vibrate(12);
+      }
+    } catch (e) {}
+  }
+
+  let audioCtx = null, soundOn = true;
+  function initAudio() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+  document.addEventListener('pointerdown', initAudio, { passive: true });
+
+  function makeNoiseBuffer(durSec, decayFactor) {
+    const len = Math.max(1, Math.floor(audioCtx.sampleRate * durSec));
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * decayFactor));
+    }
+    return buf;
+  }
+
+  function playStackSound(count = 4) {
+    if (!soundOn) return;
+    initAudio(); if (!audioCtx) return;
+    const base = audioCtx.currentTime;
+    const n = Math.min(count, 6);
+    for (let i = 0; i < n; i++) {
+      const t = base + i * 0.045;
+      const src = audioCtx.createBufferSource();
+      src.buffer = makeNoiseBuffer(0.032, 0.25);
+      const flt = audioCtx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(1150 + i * 95, t);
+      flt.Q.setValueAtTime(2.4, t);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.24, t);
+      g.gain.exponentialRampToValueAtTime(0.005, t + 0.032);
+      src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
+      src.start(t);
+    }
+  }
+
+  function playSlamSound(isMetal, power, chipCount = 6, isCrit = false) {
+    if (!soundOn) return;
+    initAudio(); if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    const whooshLen = Math.floor(audioCtx.sampleRate * 0.12);
+    const wBuf = audioCtx.createBuffer(1, whooshLen, audioCtx.sampleRate);
+    const wd = wBuf.getChannelData(0);
+    for (let i = 0; i < whooshLen; i++) {
+      wd[i] = (Math.random() * 2 - 1) * Math.sin((i / whooshLen) * Math.PI);
+    }
+    const wSrc = audioCtx.createBufferSource(); wSrc.buffer = wBuf;
+    const wFlt = audioCtx.createBiquadFilter();
+    wFlt.type = 'bandpass';
+    wFlt.frequency.setValueAtTime(1450, now);
+    wFlt.frequency.exponentialRampToValueAtTime(360, now + 0.11);
+    wFlt.Q.setValueAtTime(1.5, now);
+    const wGain = audioCtx.createGain();
+    wGain.gain.setValueAtTime(0.30, now);
+    wGain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+    wSrc.connect(wFlt); wFlt.connect(wGain); wGain.connect(audioCtx.destination);
+    wSrc.start(now);
+
+    const hitT = now + 0.10;
+    const impSrc = audioCtx.createBufferSource();
+    impSrc.buffer = makeNoiseBuffer(0.14, 0.15);
+    const impFlt = audioCtx.createBiquadFilter();
+    impFlt.type = 'bandpass';
+    impFlt.frequency.setValueAtTime(isMetal ? 2250 : 1050, hitT);
+    const impGain = audioCtx.createGain();
+    impGain.gain.setValueAtTime(0.65 + power * 0.35, hitT);
+    impGain.gain.exponentialRampToValueAtTime(0.01, hitT + 0.14);
+    impSrc.connect(impFlt); impFlt.connect(impGain); impGain.connect(audioCtx.destination);
+    impSrc.start(hitT);
+
+    const thump = audioCtx.createOscillator(), tgGain = audioCtx.createGain();
+    thump.type = 'triangle';
+    thump.frequency.setValueAtTime(isCrit ? 220 : 175, hitT);
+    thump.frequency.exponentialRampToValueAtTime(44, hitT + 0.11);
+    tgGain.gain.setValueAtTime(isCrit ? 0.72 : 0.52, hitT);
+    tgGain.gain.exponentialRampToValueAtTime(0.008, hitT + 0.12);
+    thump.connect(tgGain); tgGain.connect(audioCtx.destination);
+    thump.start(hitT); thump.stop(hitT + 0.13);
+
+    if (isMetal || isCrit) {
+      [1420, 2180, 3120].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator(), og = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, hitT);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.88, hitT + 0.26);
+        og.gain.setValueAtTime((isMetal ? 0.16 : 0.09) / (idx + 1), hitT);
+        og.gain.exponentialRampToValueAtTime(0.002, hitT + 0.26);
+        osc.connect(og); og.connect(audioCtx.destination);
+        osc.start(hitT); osc.stop(hitT + 0.27);
+      });
+    }
+
+    const drops = Math.max(4, Math.min(chipCount * 2, 12));
+    for (let i = 0; i < drops; i++) {
+      const dt = hitT + 0.07 + i * 0.036 + Math.random() * 0.03;
+      const cSrc = audioCtx.createBufferSource();
+      cSrc.buffer = makeNoiseBuffer(0.045, 0.2);
+      const cFlt = audioCtx.createBiquadFilter();
+      cFlt.type = 'bandpass';
+      cFlt.frequency.setValueAtTime(900 + Math.random() * 1400, dt);
+      cFlt.Q.setValueAtTime(3.0, dt);
+      const cGain = audioCtx.createGain();
+      const vol = (0.28 - i * 0.015) * (0.7 + Math.random() * 0.4);
+      cGain.gain.setValueAtTime(Math.max(0.05, vol), dt);
+      cGain.gain.exponentialRampToValueAtTime(0.004, dt + 0.045);
+      cSrc.connect(cFlt); cFlt.connect(cGain); cGain.connect(audioCtx.destination);
+      cSrc.start(dt);
+
+      const tap = audioCtx.createOscillator(), tapG = audioCtx.createGain();
+      tap.type = 'triangle';
+      tap.frequency.setValueAtTime(420 + Math.random() * 320, dt);
+      tap.frequency.exponentialRampToValueAtTime(140, dt + 0.028);
+      tapG.gain.setValueAtTime(0.09, dt);
+      tapG.gain.exponentialRampToValueAtTime(0.003, dt + 0.03);
+      tap.connect(tapG); tapG.connect(audioCtx.destination);
+      tap.start(dt); tap.stop(dt + 0.032);
+    }
+  }
+
+  function playWinSound() {
+    if (!soundOn) return;
+    initAudio(); if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    [523, 659, 784, 1046].forEach((f, i) => {
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = 'square'; osc.frequency.setValueAtTime(f, now + i * 0.07);
+      g.gain.setValueAtTime(0.09, now + i * 0.07); g.gain.exponentialRampToValueAtTime(0.005, now + i * 0.07 + 0.14);
+      osc.connect(g); g.connect(audioCtx.destination); osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.15);
+    });
+  }
+
+  function svgSlammer(id) {
+    if (id === 'saw') {
+      return `<svg viewBox="0 0 100 100">
+        <polygon points="50,2 58,12 72,6 74,19 88,18 84,32 97,38 89,50 97,62 84,68 88,82 74,81 72,94 58,88 50,98 42,88 28,94 26,81 12,82 16,68 3,62 11,50 3,38 16,32 12,18 26,19 28,6 42,12" fill="#facc15" stroke="#713f12" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="32" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+        <text x="50" y="56" font-size="18" font-weight="900" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="1">KING</text>
+      </svg>`;
+    }
+    if (id === 'dragon') {
+      return `<svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="#64748b" stroke="#f8fafc" stroke-width="4"/>
+        <circle cx="50" cy="50" r="36" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
+        <path d="M32,68 C26,48 36,28 54,28 C66,28 72,38 66,46 C60,40 54,42 54,48 C62,50 68,58 64,68 Z" fill="#ef4444" stroke="#fde047" stroke-width="2"/>
+        <text x="50" y="83" font-size="10" font-weight="900" fill="#fde047" text-anchor="middle">MK METAL</text>
+      </svg>`;
+    }
+    if (id === 'skull') {
+      return `<svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="#6b21a8" stroke="#facc15" stroke-width="4"/>
+        <circle cx="50" cy="45" r="21" fill="#f8fafc" stroke="#111" stroke-width="2"/>
+        <circle cx="42" cy="43" r="5" fill="#111"/><circle cx="58" cy="43" r="5" fill="#111"/>
+        <polygon points="50,48 47,54 53,54" fill="#111"/>
+        <rect x="40" y="60" width="20" height="9" rx="2" fill="#f8fafc" stroke="#111" stroke-width="2"/>
+        <text x="50" y="84" font-size="9" font-weight="900" fill="#fde047" text-anchor="middle">CHUPA</text>
+      </svg>`;
+    }
+    if (id === 'rival') {
+      return `<svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="#b91c1c" stroke="#fecaca" stroke-width="4"/>
+        <circle cx="50" cy="50" r="34" fill="#7f1d1d" stroke="#fde047" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="50" y="56" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">SLAM!</text>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#2563eb" stroke="#93c5fd" stroke-width="4"/>
+      <circle cx="50" cy="50" r="34" fill="#1d4ed8" stroke="#fde047" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="50" y="55" font-size="15" font-weight="900" fill="#fde047" text-anchor="middle">POG 96</text>
+    </svg>`;
+  }
+
+  function capWrap(bg, ring, series, name, num, innerSvg, isHolo = false) {
+    return `<svg viewBox="0 0 100 100">
+      <defs>
+        <clipPath id="cp_${num}_${name.slice(0,2)}"><circle cx="50" cy="50" r="44"/></clipPath>
+      </defs>
+      <circle cx="50" cy="50" r="48" fill="${ring}"/>
+      <circle cx="50" cy="50" r="44" fill="${bg}"/>
+      <g clip-path="url(#cp_${num}_${name.slice(0,2)})">${innerSvg}</g>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1.5"/>
+      <rect x="14" y="8" width="72" height="12" rx="6" fill="rgba(0,0,0,0.72)"/>
+      <text x="50" y="16.5" font-size="7.2" font-weight="900" fill="#fde047" text-anchor="middle">${series}</text>
+      <rect x="10" y="75" width="80" height="14" rx="6" fill="rgba(0,0,0,0.78)"/>
+      <text x="50" y="84.5" font-size="8.2" font-weight="900" fill="#ffffff" text-anchor="middle">${name}</text>
+      <circle cx="80" cy="24" r="9" fill="#fde047" stroke="#111" stroke-width="1.2"/>
+      <text x="80" y="26.8" font-size="7" font-weight="900" fill="#111" text-anchor="middle">${num}</text>
+      ${isHolo ? `<circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}
+    </svg>`;
+  }
+
+  function artNinja(hoodCol, maskCol, auraCol) {
+    return `<circle cx="50" cy="50" r="38" fill="${auraCol}" opacity="0.28"/>
+      <path d="M24,78 L30,34 Q50,18 70,34 L76,78 Z" fill="${hoodCol}" stroke="#111" stroke-width="2"/>
+      <rect x="34" y="38" width="32" height="14" rx="4" fill="#fde2c8"/>
+      <polygon points="37,43 46,45 43,48" fill="#fff"/><polygon points="63,43 54,45 57,48" fill="#fff"/>
+      <path d="M32,51 L68,51 L62,72 L50,76 L38,72 Z" fill="${maskCol}" stroke="#111" stroke-width="1.8"/>`;
+  }
+  function artRaiden() {
+    return `<path d="M16,44 L50,22 L84,44 Z" fill="#fef08a" stroke="#713f12" stroke-width="2"/>
+      <circle cx="50" cy="54" r="15" fill="#fde2c8" stroke="#111" stroke-width="1.8"/>
+      <circle cx="44" cy="52" r="2.8" fill="#38bdf8"/><circle cx="56" cy="52" r="2.8" fill="#38bdf8"/>
+      <polyline points="20,66 32,56 28,70 40,60" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+      <polyline points="80,66 68,56 72,70 60,60" fill="none" stroke="#38bdf8" stroke-width="2.5"/>`;
+  }
+  function artShao() {
+    return `<polygon points="24,42 36,24 50,32 64,24 76,42 68,72 50,78 32,72" fill="#e2e8f0" stroke="#111" stroke-width="2"/>
+      <circle cx="41" cy="49" r="5" fill="#ef4444"/><circle cx="59" cy="49" r="5" fill="#ef4444"/>
+      <rect x="40" y="61" width="20" height="7" fill="#111"/>`;
+  }
+  function artPikachu() {
+    return `<circle cx="50" cy="50" r="44" fill="#ef4444"/><rect x="0" y="50" width="100" height="50" fill="#fff"/>
+      <line x1="0" y1="50" x2="100" y2="50" stroke="#111" stroke-width="4"/>
+      <polygon points="30,42 22,18 42,32" fill="#facc15" stroke="#111" stroke-width="2"/>
+      <polygon points="22,18 26,27 32,23" fill="#111"/>
+      <polygon points="70,42 78,18 58,32" fill="#facc15" stroke="#111" stroke-width="2"/>
+      <polygon points="78,18 74,27 68,23" fill="#111"/>
+      <circle cx="50" cy="52" r="21" fill="#facc15" stroke="#111" stroke-width="2"/>
+      <circle cx="42" cy="49" r="3" fill="#111"/><circle cx="58" cy="49" r="3" fill="#111"/>
+      <circle cx="36" cy="56" r="4.5" fill="#ef4444"/><circle cx="64" cy="56" r="4.5" fill="#ef4444"/>
+      <path d="M46,56 Q50,60 54,56" fill="none" stroke="#111" stroke-width="1.8"/>`;
+  }
+  function artDragon(col, wingCol) {
+    return `<polygon points="14,56 38,34 42,60" fill="${wingCol}" stroke="#111" stroke-width="1.8"/>
+      <polygon points="86,56 62,34 58,60" fill="${wingCol}" stroke="#111" stroke-width="1.8"/>
+      <circle cx="50" cy="52" r="18" fill="${col}" stroke="#111" stroke-width="2"/>
+      <polygon points="40,36 44,24 48,36" fill="#fde047" stroke="#111" stroke-width="1.5"/>
+      <polygon points="60,36 56,24 52,36" fill="#fde047" stroke="#111" stroke-width="1.5"/>
+      <circle cx="43" cy="49" r="3" fill="#fef08a"/><circle cx="57" cy="49" r="3" fill="#fef08a"/>`;
+  }
+  function artBulba() {
+    return `<circle cx="50" cy="55" r="20" fill="#22c55e" stroke="#111" stroke-width="2"/>
+      <path d="M35,44 Q50,18 65,44 Z" fill="#15803d" stroke="#111" stroke-width="2"/>
+      <circle cx="42" cy="55" r="3.5" fill="#ef4444"/><circle cx="58" cy="55" r="3.5" fill="#ef4444"/>
+      <path d="M43,64 Q50,68 57,64" fill="none" stroke="#111" stroke-width="2"/>`;
+  }
+  function art8Ball() {
+    return `<circle cx="50" cy="50" r="27" fill="#111" stroke="#facc15" stroke-width="2.5"/>
+      <circle cx="50" cy="47" r="13" fill="#fff"/>
+      <text x="50" y="53" font-size="18" font-weight="900" fill="#111" text-anchor="middle">8</text>`;
+  }
+  function artAlien() {
+    return `<ellipse cx="50" cy="50" rx="22" ry="26" fill="#4ade80" stroke="#111" stroke-width="2"/>
+      <ellipse cx="41" cy="48" rx="6" ry="9" transform="rotate(-18 41 48)" fill="#111"/>
+      <ellipse cx="59" cy="48" rx="6" ry="9" transform="rotate(18 59 48)" fill="#111"/>`;
+  }
+  function artTMNT() {
+    return `<circle cx="50" cy="51" r="24" fill="#22c55e" stroke="#111" stroke-width="2"/>
+      <rect x="26" y="42" width="48" height="12" fill="#f97316" stroke="#111" stroke-width="1.5"/>
+      <circle cx="41" cy="48" r="3.2" fill="#fff"/><circle cx="59" cy="48" r="3.2" fill="#fff"/>
+      <path d="M40,62 Q50,68 60,62" fill="none" stroke="#111" stroke-width="2.2"/>`;
+  }
+  function artT800() {
+    return `<ellipse cx="50" cy="50" rx="22" ry="25" fill="#cbd5e1" stroke="#111" stroke-width="2"/>
+      <rect x="32" y="41" width="16" height="9" rx="2" fill="#0f172a"/>
+      <rect x="52" y="41" width="16" height="9" rx="2" fill="#0f172a"/>
+      <circle cx="60" cy="45.5" r="3" fill="#ef4444"/>
+      <rect x="38" y="58" width="24" height="6" fill="#334155"/>`;
+  }
+
+  const SLAMMERS = [
+    { id: 'school', name: '🔵 Школьная', metal: false, bonus: 0.04, speed: 1.65, desc: 'Лёгкий пластик, ровный бегунок' },
+    { id: 'skull', name: '☠️ Chupa Череп', metal: false, bonus: 0.09, speed: 1.80, desc: 'Толстый пластик, стабильный удар' },
+    { id: 'dragon', name: '🐉 Металл MK', metal: true, bonus: 0.14, speed: 2.00, desc: 'Тяжёлый металл, звонкий разлёт!' },
+    { id: 'saw', name: '👑 Золотая Пила', metal: true, bonus: 0.20, speed: 2.25, desc: 'Легендарная зубчатая бита (+сила)' }
+  ];
+
+  const SURFACES = [
+    { id: 'surf-desk', name: '🪵 Школьная парта' },
+    { id: 'surf-asphalt', name: '🪨 Дворовый асфальт' },
+    { id: 'surf-sill', name: '🪟 Подоконник в школе' },
+    { id: 'surf-carpet', name: '🟥 Домашний ковёр' }
+  ];
+
+  const CATALOG = [
+    { id: 'mk1', series: 'MORTAL KOMBAT', num: '01', name: 'SUB-ZERO', rare: 2, holo: false, svg: () => capWrap('#0c4a6e','#38bdf8','MORTAL KOMBAT','SUB-ZERO','01', artNinja('#0284c7','#0369a1','#38bdf8')) },
+    { id: 'mk2', series: 'MORTAL KOMBAT', num: '02', name: 'SCORPION', rare: 2, holo: false, svg: () => capWrap('#78350f','#facc15','MORTAL KOMBAT','SCORPION','02', artNinja('#eab308','#ca8a04','#f97316')) },
+    { id: 'mk3', series: 'MORTAL KOMBAT', num: '03', name: 'RAIDEN', rare: 2, holo: false, svg: () => capWrap('#1e1b4b','#818cf8','MORTAL KOMBAT','RAIDEN','03', artRaiden()) },
+    { id: 'mk4', series: 'MORTAL KOMBAT', num: '04', name: 'SHAO KAHN', rare: 3, holo: true,  svg: () => capWrap('#7f1d1d','#facc15','MORTAL KOMBAT','SHAO KAHN','04', artShao(), true) },
+    { id: 'pk1', series: 'POKEMON TAZO', num: '25', name: 'ПИКАЧУ', rare: 2, holo: false, svg: () => capWrap('#facc15','#ef4444','POKEMON TAZO','ПИКАЧУ','25', artPikachu()) },
+    { id: 'pk2', series: 'POKEMON TAZO', num: '06', name: 'ЧАРИЗАРД', rare: 3, holo: true,  svg: () => capWrap('#9a3412','#fde047','POKEMON TAZO','ЧАРИЗАРД','06', artDragon('#f97316','#0ea5e9'), true) },
+    { id: 'pk3', series: 'POKEMON TAZO', num: '01', name: 'БУЛЬБАЗАВР', rare: 1, holo: false, svg: () => capWrap('#14532d','#86efac','POKEMON TAZO','БУЛЬБАЗАВР','01', artBulba()) },
+    { id: 'pk4', series: 'POKEMON TAZO', num: '150', name: 'МЬЮТУ', rare: 3, holo: true,  svg: () => capWrap('#581c87','#e879f9','POKEMON TAZO','МЬЮТУ','150', artDragon('#d8b4fe','#9333ea'), true) },
+    { id: 'pg1', series: 'POG 90s', num: '08', name: '8-BALL', rare: 1, holo: false, svg: () => capWrap('#1e293b','#facc15','POG 90s','8-BALL','08', art8Ball()) },
+    { id: 'pg2', series: 'CHUPA CAPS', num: '12', name: 'АЛИЕН UFO', rare: 1, holo: false, svg: () => capWrap('#064e3b','#34d399','CHUPA CAPS','АЛИЕН UFO','12', artAlien()) },
+    { id: 'pg3', series: 'CHUPA CAPS', num: '19', name: 'ЧЕРЕПАШКА', rare: 2, holo: false, svg: () => capWrap('#14532d','#f97316','CHUPA CAPS','TMNT','19', artTMNT()) },
+    { id: 'pg4', series: 'POG 90s', num: '44', name: 'ОГНЕННЫЙ', rare: 1, holo: false, svg: () => capWrap('#991b1b','#fde047','POG 90s','ДРАКОН','44', artDragon('#ef4444','#facc15')) },
+    { id: 'hl1', series: 'HOLO RARE', num: '★1', name: 'T-800 METAL', rare: 3, holo: true,  svg: () => capWrap('#334155','#facc15','HOLO RARE','T-800','★1', artT800(), true) },
+    { id: 'hl2', series: 'HOLO RARE', num: '★2', name: 'ГОЛО-НИНДЗЯ', rare: 3, holo: true,  svg: () => capWrap('#4c1d95','#f472b6','HOLO RARE','NOOB SAIBOT','★2', artNinja('#0f172a','#334155','#ec4899'), true) },
+    { id: 'hl3', series: 'HOLO RARE', num: '★3', name: 'ЗОЛОТОЙ POG', rare: 3, holo: true,  svg: () => capWrap('#a16207','#fef08a','HOLO RARE','GOLD 8-BALL','★3', art8Ball(), true) },
+    { id: 'hl4', series: 'HOLO RARE', num: '★4', name: 'КИБЕР-АЛИЕН', rare: 3, holo: true,  svg: () => capWrap('#0f766e','#fde047','HOLO RARE','CYBER UFO','★4', artAlien(), true) }
+  ];
+
+  const RIVALS = [
+    { name: 'Вован из 5«Б»', short: 'Вован', ava: '🧢', skill: 0.44, startStock: 12, quotes: ['«Ставь Mortal Kombat, железной не бей!»', '«Щас всю стопку переверну!»', '«Чур об край парты не кидать!»'] },
+    { name: 'Димон с 3-го подъезда', short: 'Димон', ava: '🕶️', skill: 0.54, startStock: 14, quotes: ['«У меня полная туба Покемонов!»', '«За голограмму — три обычных!»', '«Смотри как битой хлёстко бью!»'] },
+    { name: 'Танька с тубой', short: 'Танька', ava: '🎀', skill: 0.50, startStock: 12, quotes: ['«Мне только Пикачу и Chupa!»', '«Давай на 4 фишки сразу!»', '«Ого, вот это разлёт!»'] },
+    { name: 'Серый — Король соток', short: 'Серый', ava: '👑', skill: 0.64, startStock: 18, quotes: ['«По 6 в стопку, слабо?»', '«У меня золотая бита-пила!»', '«Забираю всю твою тубу!»'] }
+  ];
+
+  const SAVE_KEY = 'fishki_sotki_90s_v2_save';
+  let state = {
+    inv: { mk1: 2, mk2: 1, pk1: 1, pk3: 2, pg1: 2, pg2: 1, pg3: 1 },
+    wins: 0,
+    slammerId: 'school',
+    surfaceId: 'surf-desk',
+    rivalIdx: 0,
+    rivalStocks: RIVALS.map(r => r.startStock)
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    if (saved && saved.inv) {
+      Object.assign(state, saved);
+      if (!Array.isArray(state.rivalStocks) || state.rivalStocks.length !== RIVALS.length) {
+        state.rivalStocks = RIVALS.map(r => r.startStock);
+      }
+    }
+  } catch (e) {}
+  function saveState() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function totalCaps() { return Object.values(state.inv).reduce((a, b) => a + b, 0); }
+  function currentRivalStock() { return state.rivalStocks[state.rivalIdx]; }
+  function getSlammer() { return SLAMMERS.find(s => s.id === state.slammerId) || SLAMMERS[0]; }
+  function byId(id) { return CATALOG.find(c => c.id === id) || CATALOG[0]; }
+
+  function takeSpecific(id) {
+    if (!state.inv[id] || state.inv[id] <= 0) return false;
+    state.inv[id]--;
+    if (state.inv[id] <= 0) delete state.inv[id];
+    return true;
+  }
+  function randomCatalogId(preferRare = false) {
+    const w = CATALOG.map(c => preferRare ? c.rare * c.rare : (4 - c.rare));
+    const sum = w.reduce((a, b) => a + b, 0);
+    let r = Math.random() * sum;
+    for (let i = 0; i < CATALOG.length; i++) { r -= w[i]; if (r <= 0) return CATALOG[i].id; }
+    return CATALOG[0].id;
+  }
+
+  function renderCapFace(item) {
+    return `<div class="cap-face ${item.holo ? 'holo' : ''}">${item.svg()}</div>`;
+  }
+  function renderCapHTML(item) {
+    return `${renderCapFace(item)}
+      <div class="cap-back">
+        <div class="cap-back-ring">
+          <b>CAPS 96</b>
+          <span>${item.series.split(' ')[0]}</span>
+          <span style="color:#facc15">#${item.num}</span>
+        </div>
+      </div>`;
+  }
+
+  let phase = 'bet', pot = [], uidSeq = 1;
+  let meterPos = 50, meterDir = 1, meterRaf = null;
+  let roundBeforeMe = null, roundBeforeRival = null;
+
+  const arenaRing = document.getElementById('arenaRing'), potLabel = document.getElementById('potLabel');
+  const rareAlert = document.getElementById('rareAlert'), critPop = document.getElementById('critPop');
+  const statusBanner = document.getElementById('statusBanner'), turnBadge = document.getElementById('turnBadge');
+  const slammerDisc = document.getElementById('slammerDisc'), shockwave = document.getElementById('shockwave');
+  const meterNeedle = document.getElementById('meterNeedle'), betUI = document.getElementById('betUI');
+  const slamUI = document.getElementById('slamUI'), grabUI = document.getElementById('grabUI'), rivalUI = document.getElementById('rivalUI');
+  const rivalWaitText = document.getElementById('rivalWaitText');
+
+  function formatDelta(before, now) {
+    if (before === null) return `${now} шт.`;
+    const d = now - before;
+    const cls = d > 0 ? 'delta-pos' : (d < 0 ? 'delta-neg' : 'delta-zero');
+    const sign = d > 0 ? '+' : '';
+    return `${before} → <b>${now}</b> <span class="${cls}">(${sign}${d})</span>`;
+  }
+
+  function updateHUD() {
+    const meNow = totalCaps(), rNow = currentRivalStock(), r = RIVALS[state.rivalIdx], sl = getSlammer();
+    document.getElementById('totalCount').textContent = meNow;
+    document.getElementById('winsCount').textContent = state.wins;
+    document.getElementById('rivalName').textContent = r.name;
+    document.getElementById('rivalShortName').textContent = r.short + ':';
+    document.getElementById('rivalAva').textContent = r.ava;
+    document.getElementById('bodyEl').className = state.surfaceId;
+    document.getElementById('slammerBadge').textContent = `Бита: ${sl.name}`;
+    document.getElementById('myScoreTrack').innerHTML = formatDelta(roundBeforeMe, meNow);
+    document.getElementById('rivalScoreTrack').innerHTML = formatDelta(roundBeforeRival, rNow);
+    potLabel.textContent = `В стопке: ${pot.length} фиш.`;
+    const hasHolo = pot.some(c => byId(c.id).holo);
+    rareAlert.style.display = hasHolo ? 'block' : 'none';
+  }
+
+  function setRivalQuote(txt) {
+    const r = RIVALS[state.rivalIdx];
+    document.getElementById('rivalQuote').textContent = txt || r.quotes[Math.floor(Math.random() * r.quotes.length)];
+  }
+
+  function setPhase(newPhase) {
+    phase = newPhase;
+    betUI.style.display = phase === 'bet' ? 'flex' : 'none';
+    slamUI.style.display = phase === 'slam' ? 'block' : 'none';
+    grabUI.style.display = phase === 'grab' ? 'block' : 'none';
+    rivalUI.style.display = phase === 'rival' ? 'block' : 'none';
+    if (phase === 'rival') {
+      const r = RIVALS[state.rivalIdx];
+      turnBadge.textContent = 'ХОД СОПЕРНИКА';
+      turnBadge.className = 'turn-badge rival';
+      rivalWaitText.textContent = `${r.ava} ${r.name} бьёт своей битой...`;
+    } else {
+      turnBadge.textContent = 'ТВОЙ ХОД';
+      turnBadge.className = 'turn-badge';
+    }
+    if (phase === 'slam') startMeter(); else stopMeter();
+  }
+
+  function startMeter() {
+    stopMeter();
+    const speed = getSlammer().speed;
+    function tick() {
+      meterPos += meterDir * speed;
+      if (meterPos >= 98) { meterPos = 98; meterDir = -1; }
+      if (meterPos <= 2) { meterPos = 2; meterDir = 1; }
+      meterNeedle.style.left = meterPos + '%';
+      meterRaf = requestAnimationFrame(tick);
+    }
+    meterRaf = requestAnimationFrame(tick);
+  }
+  function stopMeter() { if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; } }
+
+  function renderPot(stacked = false) {
+    arenaRing.querySelectorAll('.cap-slot').forEach(el => el.remove());
+    pot.forEach((cap, idx) => {
+      const slot = document.createElement('div');
+      slot.className = 'cap-slot' + (cap.flipped ? ' won' : ' facedown');
+      slot.style.zIndex = 2 + idx;
+      if (stacked) {
+        cap.x = (Math.random() - 0.5) * 4;
+        cap.y = 14 - idx * 3.2;
+        cap.rot = (Math.random() - 0.5) * 14;
+      }
+      slot.style.transform = `translate(${cap.x}px, ${cap.y}px) rotate(${cap.rot}deg)`;
+      const inner = document.createElement('div');
+      inner.className = 'cap-inner';
+      inner.innerHTML = renderCapHTML(byId(cap.id));
+      slot.appendChild(inner);
+      arenaRing.appendChild(slot);
+      cap.el = slot;
+    });
+    updateHUD();
+  }
+
+  function launchRoundWithIds(selectedIds) {
+    if (!selectedIds.length) return;
+    if (state.rivalStocks[state.rivalIdx] < selectedIds.length) {
+      state.rivalStocks[state.rivalIdx] += 10;
+      setRivalQuote('«Достал запасную тубу из портфеля (+10)!»');
+    } else setRivalQuote();
+
+    roundBeforeMe = totalCaps();
+    roundBeforeRival = state.rivalStocks[state.rivalIdx];
+    pot = [];
+    selectedIds.forEach(myId => {
+      if (takeSpecific(myId)) {
+        pot.push({ uid: uidSeq++, id: myId, flipped: false, x: 0, y: 0, rot: 0 });
+        state.rivalStocks[state.rivalIdx]--;
+        const rid = randomCatalogId(selectedIds.length >= 4);
+        pot.push({ uid: uidSeq++, id: rid, flipped: false, x: 0, y: 0, rot: 0 });
+      }
+    });
+    saveState();
+    renderPot(true);
+    playStackSound(pot.length);
+    haptic('light');
+    statusBanner.textContent = `В стопке ${pot.length} фишек! Лови золотой центр для КРИТА!`;
+    setPhase('slam');
+  }
+
+  function startRandomBet(count) {
+    if (totalCaps() <= 0) { openKiosk(); return; }
+    const actual = Math.min(count, totalCaps());
+    const pool = [];
+    Object.entries(state.inv).forEach(([id, cnt]) => { for (let i = 0; i < cnt; i++) pool.push(id); });
+    const chosen = [];
+    for (let i = 0; i < actual; i++) chosen.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    launchRoundWithIds(chosen);
+  }
+
+  function triggerSlamFX(power, isRival, isCrit = false) {
+    const sl = getSlammer();
+    playSlamSound(isRival ? false : sl.metal, power, pot.length, isCrit);
+    haptic(isCrit || power > 0.72 ? 'heavy' : 'medium');
+    const app = document.getElementById('appEl');
+    app.classList.remove('shake'); void app.offsetWidth; app.classList.add('shake');
+
+    slammerDisc.innerHTML = svgSlammer(isRival ? 'rival' : sl.id);
+    slammerDisc.classList.remove('hit-player', 'hit-rival'); void slammerDisc.offsetWidth;
+    slammerDisc.classList.add(isRival ? 'hit-rival' : 'hit-player');
+
+    shockwave.classList.remove('boom', 'rival-wave'); void shockwave.offsetWidth;
+    if (isRival) shockwave.classList.add('rival-wave');
+    shockwave.classList.add('boom');
+
+    if (isCrit) {
+      critPop.classList.remove('show'); void critPop.offsetWidth; critPop.classList.add('show');
+    }
+  }
+
+  function finishRoundSummary() {
+    const meNow = totalCaps(), rNow = currentRivalStock();
+    const meD = meNow - roundBeforeMe, rD = rNow - roundBeforeRival;
+    const r = RIVALS[state.rivalIdx];
+    statusBanner.textContent = `Кон окончен! Ты: ${roundBeforeMe}→${meNow} (${meD >= 0 ? '+' : ''}${meD}) · ${r.short}: ${roundBeforeRival}→${rNow} (${rD >= 0 ? '+' : ''}${rD})`;
+  }
+
+  function executePlayerSlam() {
+    if (phase !== 'slam') return;
+    stopMeter();
+    const dist = Math.abs(meterPos - 50), accuracy = Math.max(0, 1 - dist / 50);
+    const isCrit = dist <= 3.5;
+    const sl = getSlammer();
+    const flipChance = isCrit ? 0.90 : Math.min(0.82, 0.12 + accuracy * 0.48 + sl.bonus);
+    triggerSlamFX(accuracy, false, isCrit);
+
+    let flippedCount = 0;
+    pot.forEach(cap => {
+      if (cap.flipped) return;
+      const spread = 46 + accuracy * 50;
+      const a = Math.random() * Math.PI * 2;
+      const d = 20 + Math.random() * spread;
+      cap.x = Math.cos(a) * d;
+      cap.y = Math.sin(a) * d;
+      cap.rot = (Math.random() - 0.5) * 200;
+      if (Math.random() < flipChance) { cap.flipped = true; flippedCount++; }
+      if (cap.el) {
+        cap.el.classList.add('flying');
+        cap.el.style.transform = `translate(${cap.x}px, ${cap.y - 46}px) rotate(${cap.rot}deg) scale(1.22)`;
+        setTimeout(() => {
+          if (!cap.el) return;
+          cap.el.classList.remove('flying');
+          cap.el.style.transform = `translate(${cap.x}px, ${cap.y}px) rotate(${cap.rot}deg) scale(1)`;
+          if (cap.flipped) { cap.el.classList.remove('facedown'); cap.el.classList.add('won'); }
+        }, 170);
+      }
+    });
+
+    if (flippedCount > 0) {
+      setTimeout(playWinSound, 260);
+      haptic('success');
+      statusBanner.textContent = isCrit
+        ? `🔥 ИДЕАЛЬНО В РЕБРО! Перевернул ${flippedCount} фиш. — ЗАБИРАЙ!`
+        : `💥 РАЗЛЁТ! Перевернул ${flippedCount} фиш. — жми «ЗАБРАТЬ»!`;
+      setRivalQuote(isCrit ? '«Ого, вот это слэм!!»' : '«Оставшиеся я щас добью!»');
+      setPhase('grab');
+    } else {
+      haptic('warning');
+      const r = RIVALS[state.rivalIdx];
+      statusBanner.textContent = `😅 Ни одна не перевернулась! Бьёт ${r.name}...`;
+      setRivalQuote('«Ха! Слабовато! Дай-ка я!»');
+      setPhase('rival');
+      setTimeout(executeRivalSlam, 1050);
+    }
+  }
+
+  function grabFlipped() {
+    if (phase !== 'grab') return;
+    const won = pot.filter(c => c.flipped);
+    won.forEach(c => { state.inv[c.id] = (state.inv[c.id] || 0) + 1; });
+    pot = pot.filter(c => !c.flipped);
+    if (pot.length === 0 && totalCaps() > roundBeforeMe) state.wins++;
+    saveState();
+    renderPot(true);
+    playStackSound(won.length);
+    haptic('light');
+
+    if (pot.length === 0) {
+      finishRoundSummary();
+      setRivalQuote('«Красиво забрал! Ставь ещё стопку!»');
+      setPhase('bet');
+    } else {
+      const r = RIVALS[state.rivalIdx];
+      statusBanner.textContent = `Забрал ${won.length}! В стопке ещё ${pot.length} — бьёт ${r.short}!`;
+      setRivalQuote('«Моя очередь бить!»');
+      setPhase('rival');
+      setTimeout(executeRivalSlam, 950);
+    }
+  }
+
+  function executeRivalSlam() {
+    if (phase !== 'rival') return;
+    const r = RIVALS[state.rivalIdx];
+    rivalWaitText.textContent = `💥 ${r.name} БЬЁТ БИТОЙ ПО СТОПКЕ!`;
+    triggerSlamFX(0.75, true, false);
+
+    let rFlipped = 0;
+    pot.forEach(cap => {
+      const a = Math.random() * Math.PI * 2, d = 18 + Math.random() * 68;
+      cap.x = Math.cos(a) * d; cap.y = Math.sin(a) * d; cap.rot = (Math.random() - 0.5) * 180;
+      if (Math.random() < r.skill * 0.78) { cap.flipped = true; rFlipped++; }
+      if (cap.el) {
+        cap.el.classList.add('flying');
+        cap.el.style.transform = `translate(${cap.x}px, ${cap.y - 38}px) rotate(${cap.rot}deg) scale(1.16)`;
+        setTimeout(() => {
+          if (!cap.el) return;
+          cap.el.classList.remove('flying');
+          cap.el.style.transform = `translate(${cap.x}px, ${cap.y}px) rotate(${cap.rot}deg) scale(1)`;
+          if (cap.flipped) { cap.el.classList.remove('facedown'); cap.el.classList.add('rival-won'); }
+        }, 170);
+      }
+    });
+
+    rivalWaitText.textContent = rFlipped > 0 ? `😱 ${r.short} перевернул ${rFlipped} и забирает!` : `😅 ${r.short} промазал!`;
+    setTimeout(() => {
+      if (rFlipped > 0) {
+        state.rivalStocks[state.rivalIdx] += rFlipped;
+        pot = pot.filter(c => !c.flipped);
+        saveState();
+        renderPot(true);
+        if (pot.length === 0) {
+          finishRoundSummary();
+          setRivalQuote('«Все мои! Давай реванш!»');
+          setPhase('bet');
+        } else {
+          statusBanner.textContent = `${r.short} забрал ${rFlipped}, осталось ${pot.length}. Твой удар битой!`;
+          setRivalQuote('«Добивай остаток!»');
+          setPhase('slam');
+        }
+      } else {
+        statusBanner.textContent = `${r.short} не перевернул! Твой шанс забрать стопку!`;
+        setRivalQuote('«Блин, бита криво легла...»');
+        setPhase('slam');
+      }
+    }, 1150);
+  }
+
+  const modalBg = document.getElementById('modalBg'), modalTitle = document.getElementById('modalTitle'), modalBody = document.getElementById('modalBody');
+  function openModal(title, html) { modalTitle.textContent = title; modalBody.innerHTML = html; modalBg.classList.add('open'); }
+  function closeModal() { modalBg.classList.remove('open'); }
+  document.getElementById('modalClose').onclick = closeModal;
+  modalBg.onclick = (e) => { if (e.target === modalBg) closeModal(); };
+
+  let pickedMap = {};
+  function pickedTotal() { return Object.values(pickedMap).reduce((a, b) => a + b, 0); }
+  function openBetPicker() {
+    if (totalCaps() <= 0) { openKiosk(); return; }
+    pickedMap = {};
+    renderPicker();
+  }
+  function renderPicker() {
+    const owned = CATALOG.filter(c => (state.inv[c.id] || 0) > 0);
+    const totalSel = pickedTotal(), maxPick = Math.min(6, totalCaps());
+    let html = `<div style="font-size:11px;color:#7dd3fc;margin-bottom:8px;text-align:center">Нажимай на фишки, которые хочешь положить в стопку (до ${maxPick} шт.)</div><div class="tube-grid">`;
+    owned.forEach(item => {
+      const have = state.inv[item.id] || 0, sel = pickedMap[item.id] || 0;
+      html += `<div class="tube-item ${sel > 0 ? 'picked' : ''}" data-pick="${item.id}">
+        ${sel > 0 ? `<div class="pick-badge">✓ ${sel}</div>` : ''}
+        <div class="tube-cap">${renderCapFace(item)}</div>
+        <div class="tube-count">Есть: ${have} · Ставишь: ${sel}</div>
+      </div>`;
+    });
+    html += `</div><div class="picker-bar"><div class="picker-actions">
+      <button class="reset-pick-btn" id="clearPickBtn">Сбросить</button>
+      <button class="main-btn" id="confirmPickBtn" ${totalSel === 0 ? 'disabled' : ''}>🔥 В стопку (${totalSel}/${maxPick})</button>
+    </div></div>`;
+    openModal('🎯 ВЫБЕРИ ФИШКИ В СТОПКУ', html);
+    modalBody.querySelectorAll('[data-pick]').forEach(el => {
+      el.onclick = () => {
+        const id = el.dataset.pick, have = state.inv[id] || 0, cur = pickedMap[id] || 0;
+        if (cur < have && pickedTotal() < maxPick) pickedMap[id] = cur + 1;
+        else if (cur > 0) pickedMap[id] = 0;
+        haptic('light'); renderPicker();
+      };
+    });
+    document.getElementById('clearPickBtn').onclick = () => { pickedMap = {}; renderPicker(); };
+    document.getElementById('confirmPickBtn').onclick = () => {
+      const ids = [];
+      Object.entries(pickedMap).forEach(([id, cnt]) => { for (let i = 0; i < cnt; i++) ids.push(id); });
+      if (!ids.length) return;
+      closeModal(); launchRoundWithIds(ids);
+    };
+  }
+
+  function inspectCap(id) {
+    const item = byId(id), cnt = state.inv[id] || 0;
+    const html = `<div class="inspect-wrap">
+      <div class="inspect-cap" id="inspectCap"><div class="cap-inner">${renderCapHTML(item)}</div></div>
+      <div style="font-size:12px;color:#7dd3fc;text-align:center">Нажми на фишку, чтобы перевернуть · У тебя: <b>${cnt} шт.</b></div>
+      <button class="main-btn" id="backTubeBtn" style="padding:8px;font-size:13px">← Назад в тубу</button>
+    </div>`;
+    openModal(`${item.series} #${item.num}`, html);
+    document.getElementById('inspectCap').onclick = function() { this.classList.toggle('flipped'); haptic('light'); };
+    document.getElementById('backTubeBtn').onclick = openTube;
+  }
+
+  function countDuplicates() {
+    let dupes = 0;
+    Object.values(state.inv).forEach(cnt => { if (cnt > 1) dupes += (cnt - 1); });
+    return dupes;
+  }
+
+  function tradeDuplicates() {
+    if (countDuplicates() < 3) return;
+    let need = 3;
+    for (const id of Object.keys(state.inv)) {
+      while (state.inv[id] > 1 && need > 0) { state.inv[id]--; need--; }
+    }
+    const missing = CATALOG.filter(c => !(state.inv[c.id] > 0));
+    const reward = missing.length ? missing[Math.floor(Math.random() * missing.length)] : CATALOG[Math.floor(Math.random() * CATALOG.length)];
+    state.inv[reward.id] = (state.inv[reward.id] || 0) + 1;
+    saveState(); updateHUD(); playWinSound(); haptic('success');
+    openTube();
+    const res = document.getElementById('tradeResult');
+    if (res) res.textContent = `✨ Обменял! Получена: ${reward.series} — ${reward.name}!`;
+  }
+
+  function openTube() {
+    const uniq = CATALOG.filter(c => (state.inv[c.id] || 0) > 0).length;
+    const dupes = countDuplicates();
+    let html = `<div style="font-size:11px;color:#7dd3fc;margin-bottom:8px;text-align:center">Собрано уникальных: <b>${uniq} из ${CATALOG.length}</b> · Нажми на фишку, чтобы увеличить</div><div class="tube-grid">`;
+    CATALOG.forEach(item => {
+      const cnt = state.inv[item.id] || 0;
+      html += `<div class="tube-item ${cnt ? '' : 'locked'}" data-id="${item.id}">
+        <div class="tube-cap">${renderCapFace(item)}</div>
+        <div class="tube-count">${cnt ? `${cnt} шт.` : 'Нет'}</div>
+      </div>`;
+    });
+    html += `</div><div class="trade-box">
+      <div style="font-size:11px;color:#e2e8f0;margin-bottom:6px">🔄 <b>Дворовая менялка:</b> повторных фишек у тебя <b>${dupes}</b> (нужно 3)</div>
+      <button class="main-btn" id="tradeDupesBtn" ${dupes < 3 ? 'disabled' : ''} style="padding:7px;font-size:12px">ОБМЕНЯТЬ 3 ПОВТОРКИ НА НОВУЮ</button>
+      <div id="tradeResult" style="margin-top:6px;font-size:11px;color:#facc15;font-weight:800"></div>
+    </div>`;
+    openModal('🧪 ТУБА С ФИШКАМИ', html);
+    modalBody.querySelectorAll('.tube-item:not(.locked)').forEach(el => { el.onclick = () => inspectCap(el.dataset.id); });
+    document.getElementById('tradeDupesBtn').onclick = tradeDuplicates;
+  }
+
+  function openSlammerPicker() {
+    let html = '<div class="opt-grid">';
+    SLAMMERS.forEach(s => {
+      html += `<div class="opt-card ${state.slammerId === s.id ? 'active' : ''}" data-sl="${s.id}">
+        <div style="width:52px;height:52px">${svgSlammer(s.id)}</div>
+        <div>${s.name}</div>
+        <div class="opt-sub">${s.desc}</div>
+      </div>`;
+    });
+    html += '</div>';
+    openModal('💿 ВЫБЕРИ БИТУ (СЛЭММЕР)', html);
+    modalBody.querySelectorAll('[data-sl]').forEach(el => {
+      el.onclick = () => { state.slammerId = el.dataset.sl; saveState(); updateHUD(); if (phase === 'slam') startMeter(); closeModal(); };
+    });
+  }
+
+  function openKiosk() {
+    const html = `<div style="text-align:center;padding:6px">
+      <div style="font-size:44px;margin-bottom:4px">🏪💿</div>
+      <div style="font-size:12px;color:#e2e8f0;margin-bottom:10px">Киоск «Союзпечать» у школы! Вскрой новый пакетик с 4 фишками Mortal Kombat, Pokemon Tazo и POGs!</div>
+      <button class="main-btn" id="buyPackBtn">📦 ВСКРЫТЬ ПАКЕТИК (4 ФИШКИ)</button>
+      <div id="packResult" style="margin-top:10px;font-size:12px;color:#facc15;font-weight:800"></div>
+    </div>`;
+    openModal('🏪 КИОСК «СОЮЗПЕЧАТЬ»', html);
+    document.getElementById('buyPackBtn').onclick = () => {
+      const got = [];
+      for (let i = 0; i < 4; i++) {
+        const id = randomCatalogId(Math.random() < 0.32);
+        state.inv[id] = (state.inv[id] || 0) + 1;
+        const it = byId(id);
+        got.push(`${it.holo ? '✨' : '💿'} ${it.series} — ${it.name}`);
+      }
+      saveState(); updateHUD(); playWinSound(); haptic('success');
+      document.getElementById('packResult').innerHTML = 'Выпало:<br>' + got.join('<br>');
+    };
+  }
+
+  function openMoreModal() {
+    let html = '<div style="font-size:12px;font-weight:900;color:#facc15;margin-bottom:6px">Поверхность:</div><div class="opt-grid" style="margin-bottom:10px">';
+    SURFACES.forEach(s => { html += `<div class="opt-card ${state.surfaceId === s.id ? 'active' : ''}" data-sf="${s.id}">${s.name}</div>`; });
+    html += '</div><div style="font-size:12px;font-weight:900;color:#facc15;margin-bottom:6px">Соперник:</div><div class="opt-grid">';
+    RIVALS.forEach((r, idx) => { html += `<div class="opt-card ${state.rivalIdx === idx ? 'active' : ''}" data-rv="${idx}">${r.ava} ${r.short}</div>`; });
+    html += '</div>';
+    openModal('⚙️ СТОЛ И СОПЕРНИК', html);
+    modalBody.querySelectorAll('[data-sf]').forEach(el => {
+      el.onclick = () => { state.surfaceId = el.dataset.sf; saveState(); updateHUD(); closeModal(); };
+    });
+    modalBody.querySelectorAll('[data-rv]').forEach(el => {
+      el.onclick = () => {
+        if (phase === 'rival') return;
+        state.rivalIdx = Number(el.dataset.rv); roundBeforeMe = null; roundBeforeRival = null;
+        saveState(); updateHUD(); setRivalQuote(); closeModal();
+      };
+    });
+  }
+
+  document.querySelectorAll('.bet-btn').forEach(btn => { btn.onclick = () => startRandomBet(Number(btn.dataset.bet)); });
+  document.getElementById('openPickerBtn').onclick = openBetPicker;
+  document.getElementById('slamBtn').onclick = executePlayerSlam;
+  document.getElementById('grabBtn').onclick = grabFlipped;
+  arenaRing.onclick = () => { if (phase === 'slam') executePlayerSlam(); else if (phase === 'grab') grabFlipped(); };
+  document.getElementById('openTubeBtn').onclick = openTube;
+  document.getElementById('openSlammerBtn').onclick = openSlammerPicker;
+  document.getElementById('openKioskBtn').onclick = openKiosk;
+  document.getElementById('openMoreBtn').onclick = openMoreModal;
+  document.getElementById('soundBtn').onclick = () => {
+    soundOn = !soundOn;
+    document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) initAudio();
+  };
+
+  updateHUD();
+  setPhase('bet');
+</script>
+</body>
+</html>
